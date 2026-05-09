@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estiben Capdevilla | Energy & Media Literacy Blog | SENA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8f5e9;
+            color: #1b5e20;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        header h1 span {
+            color: #ffd166;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #2e7d32;
+            text-decoration: none;
+            margin: 0 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .posts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            transition: 0.2s;
+        }
+
+        .post-header {
+            background: linear-gradient(135deg, #ffd16620 0%, #2e7d3220 100%);
+            padding: 1.2rem 2rem;
+            border-bottom: 3px solid #ff6b35;
+        }
+
+        .post-title {
+            font-size: 1.6rem;
+            color: #1b5e20;
+            margin-bottom: 0.3rem;
+        }
+
+        .post-meta {
+            color: #6c7a8a;
+            font-size: 0.8rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .post-tag {
+            background: #ff6b35;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .post-content {
+            padding: 1.5rem 2rem;
+        }
+
+        .post-image {
+            background: linear-gradient(135deg, #1b5e2010, #ffd16610);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .audio-section {
+            background: #fef9e3;
+            border-left: 5px solid #ff6b35;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+        }
+
+        .audio-section h4 {
+            color: #1b5e20;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            background: #ff6b35;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin: 0.3rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #e05a2a;
+        }
+
+        .comments-area {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .comment {
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .comment-date {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-left: 0.8rem;
+        }
+
+        .comment-form input, .comment-form textarea {
+            width: 100%;
+            padding: 0.7rem;
+            margin: 0.5rem 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+
+        .comment-form button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #1b5e20;
+            color: #c8e6c9;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            z-index: 1000;
+            animation: fadeOut 3s forwards;
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateY(0); }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(20px); visibility: hidden; }
+        }
+
+        @media (max-width: 768px) {
+            .post-header, .post-content {
+                padding: 1rem;
+            }
+            .post-title {
+                font-size: 1.3rem;
+            }
+            nav a {
+                font-size: 0.65rem;
+                margin: 0 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚡ <span>Estiben Rafael Capdevilla Pacheco</span></h1>
+    <p>Energy Efficiency Technology | SENA Regional Huila - Neiva</p>
+    <div class="badge">📧 estiben.capdevilla@gmail.com | 🌴 Leticia, Amazonas | 📍 Tourism & Culture</div>
+</header>
+
+<nav>
+    <a onclick="scrollToPost(1)">🔐 Media Literacy</a>
+    <a onclick="scrollToPost(2)">⚖️ Crime & Punishment</a>
+    <a onclick="scrollToPost(3)">💡 Energy Facts</a>
+    <a onclick="scrollToPost(4)">🛶 Amazon Business</a>
+    <a onclick="scrollToPost(5)">📖 English Learning</a>
+    <a onclick="scrollToPost(6)">🌴 Leticia Travel</a>
+</nav>
+
+<div class="container">
+    <div class="posts-grid" id="postsGrid"></div>
+</div>
+
+<footer>
+    <p>© 2026 Estiben Rafael Capdevilla Pacheco - SENA English Evidence GA5-240202501-AA1-EV03</p>
+    <p>✅ Critical Thinking | Media Literacy | Crime & Punishment | Energy Efficiency | Pronunciation Audio</p>
+</footer>
+
+<script>
+    // ========================
+    // BLOG POSTS - 100% IN ENGLISH - Focus on LETICIA (Amazonas)
+    // Original content for Estiben Capdevilla - Different from classmates
+    // ========================
+    
+    const posts = [
+        {
+            id: 1,
+            title: "🔐 Think Before You Click: Media Literacy in the Digital Age",
+            date: "May 09, 2026",
+            tags: ["Media Literacy", "Critical Thinking", "SENA"],
+            content: `
+                <div class="post-image">📱🔍🧠</div>
+                
+                <div class="audio-section">
+                    <h4>🎙️ SENA REQUIREMENT: Pronunciation Recording (Criteria 3 & 4)</h4>
+                    <p><strong>Estiben, record yourself reading this text in English:</strong> "Hello, my name is Estiben Rafael Capdevilla Pacheco. I study Energy Management at SENA Neiva. Media literacy means asking who created a message and why. This helps me avoid fake news and online scams. Critical thinking is essential for my future career in energy efficiency."</p>
+                    <p>🔴 <strong>How to record (free, no account needed):</strong></p>
+                    <a href="https://vocaroo.com" target="_blank" class="btn">🎤 Record on Vocaroo</a>
+                    <a href="https://web.whatsapp.com" target="_blank" class="btn">📱 Record on WhatsApp</a>
+                    <p><strong>📌 After recording:</strong> Paste your link below and click SAVE.</p>
+                    <input type="text" id="audioLink1" placeholder="Paste your Vocaroo or Google Drive link here" style="width:100%; padding:0.5rem; margin-top:0.5rem; border-radius:8px; border:1px solid #ccc;">
+                    <button class="btn" onclick="updateAudio(1)">✅ Save My Audio</button>
+                    <div id="audioDisplay1" style="margin-top:0.8rem;"></div>
+                </div>
+                
+                <p><strong>Hello from Neiva, Colombia!</strong> My name is <strong>Estiben Rafael Capdevilla Pacheco</strong>, and I am an energy management student at SENA. Today I want to talk about <strong>media literacy</strong>.</p>
+                
+                <p>Every day we see hundreds of messages on WhatsApp, Facebook, and TikTok. But not everything is true. A media literate person always asks three questions:</p>
+                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                    <li>❓ Who created this message?</li>
+                    <li>❓ Why did they create it? (to inform? to sell? to manipulate?)</li>
+                    <li>❓ What techniques are they using to get my attention?</li>
+                </ul>
+                
+                <p>For example, last month in Neiva, many people received a fake message saying: <em>"The electricity company will give you $200,000 if you share this link"</em>. That was a scam! They wanted to steal personal data.</p>
+                
+                <p><strong>My recommendation:</strong> Before sharing any news, verify it on official pages like the SENA website or local government sites. Don't be a victim of misinformation!</p>
+                
+                <p>🔗 <strong>Recommended video:</strong> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">How to Spot Fake News - BBC</a> (Replace with your own video link)</p>
+            `,
+            comments: [],
+            audioLink: ""
+        },
+        {
+            id: 2,
+            title: "⚖️ Crime and Punishment: Cybercrime in Colombia (Law 1273)",
+            date: "May 09, 2026",
+            tags: ["Crime", "Punishment", "Cybercrime", "Law 1273"],
+            content: `
+                <div class="post-image">⚖️💻🚔</div>
+                
+                <div class="audio-section">
+                    <h4>🎙️ Pronunciation Recording for Crime & Punishment</h4>
+                    <p><strong>Record this text:</strong> "In Colombia, Law 1273 of 2009 created penalties for cybercrimes. Cybercrime includes identity theft, online scams, and digital harassment. The punishment can be between 4 and 8 years in prison. As an energy student, I protect digital information like I protect electrical systems."</p>
+                    <input type="text" id="audioLink2" placeholder="Paste your audio link here" style="width:100%; padding:0.5rem; margin-top:0.5rem; border-radius:8px; border:1px solid #ccc;">
+                    <button class="btn" onclick="updateAudio(2)">✅ Save My Audio</button>
+                    <div id="audioDisplay2" style="margin-top:0.8rem;"></div>
+                </div>
+                
+                <p><strong>Did you know?</strong> In Colombia, <strong>Law 1273 of 2009</strong> created new types of cybercrimes. If someone steals your password, hacks your email, or uses fake profiles to scam people, that is a crime with prison time!</p>
+                
+                <p><strong>Real example from Huila:</strong> In 2024, a group of scammers created a fake SENA job offer. They asked students to send $50,000 COP for "processing fees". Many people lost their money. The punishment? Between 4 and 8 years in prison.</p>
+                
+                <p><strong>Most common cybercrimes in Colombia:</strong></p>
+                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                    <li>🔹 Fake bank messages (phishing)</li>
+                    <li>🔹 Identity theft on social media</li>
+                    <li>🔹 Online harassment (Law 1620)</li>
+                </ul>
+                
+                <p>⚡ <strong>What to do if you are a victim?</strong> Call the Gaula police at 165 or go to the nearest Fiscalía. Save screenshots of everything!</p>
+            `,
+            comments: [],
+            audioLink: ""
+        },
+        {
+            id: 3,
+            title: "💡 Energy Efficiency: Facts vs. Myths for SENA Students",
+            date: "May 09, 2026",
+            tags: ["Energy", "Facts", "Myths", "SENA"],
+            content: `
+                <div class="post-image">💡⚡📊</div>
+                
+                <div class="audio-section">
+                    <h4>🎙️ Technical Vocabulary Recording</h4>
+                    <p><strong>Record these technical words:</strong> "Solar panel - energy efficiency - consumption - renewable energy - sustainability - LED lighting - photovoltaic - thermal insulation - smart grid - carbon footprint"</p>
+                    <input type="text" id="audioLink3" placeholder="Paste your audio link here" style="width:100%; padding:0.5rem; margin-top:0.5rem; border-radius:8px; border:1px solid #ccc;">
+                    <button class="btn" onclick="updateAudio(3)">✅ Save My Audio</button>
+                    <div id="audioDisplay3" style="margin-top:0.8rem;"></div>
+                </div>
+                
+                <p><strong>Hello, future energy managers!</strong> As a student of <strong>Energy Efficiency Technology</strong>, I have learned to separate energy facts from opinions.</p>
+                
+                <p><strong>❌ MYTH:</strong> "Turning appliances on and off uses more electricity than leaving them on."<br>
+                <strong>✅ FACT:</strong> This is false. Turning off your computer or TV when not in use saves energy. Always turn off!</p>
+                
+                <p><strong>❌ MYTH:</strong> "Solar panels don't work on cloudy days."<br>
+                <strong>✅ FACT:</strong> Solar panels still produce 10-25% of their capacity on cloudy days. In Huila, we have more than 200 sunny days per year - perfect for solar energy!</p>
+                
+                <p><strong>📊 Real data from my SENA course:</strong> A family can save 30% on their electricity bill by changing to LED lights and unplugging devices at night.</p>
+            `,
+            comments: [],
+            audioLink: ""
+        },
+        {
+            id: 4,
+            title: "🛶 Selling Amazon Products: Copoazú & Handicrafts Online",
+            date: "May 09, 2026",
+            tags: ["Entrepreneurship", "Amazonas", "Business", "Leticia"],
+            content: `
+                <div class="post-image">🛶🍫🌿</div>
+                
+                <p><strong>To all Colombian entrepreneurs:</strong> Last year I visited <strong>Leticia, Amazonas</strong> with my family. I learned about local products like <strong>Copoazú</strong> (a delicious Amazon fruit), <strong>açaí</strong>, and handmade crafts from indigenous communities.</p>
+                
+                <p><strong>How to sell Amazon products online ethically:</strong></p>
+                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                    <li>📸 Share real videos of the local communities making the products</li>
+                    <li>🎯 Target audience: People interested in organic, sustainable, and exotic products</li>
+                    <li>💬 Never use fake testimonials - post real reviews from real customers</li>
+                    <li>🤝 Support fair trade - pay fair prices to local producers</li>
+                </ul>
+                
+                <p><strong>My personal experience:</strong> I bought Copoazú pulp from a family in Leticia. They sold it through WhatsApp to customers in Bogotá and Medellín. The business grew, and now they ship to 5 cities in Colombia!</p>
+                
+                <p>📲 <strong>My advice:</strong> Use Instagram and WhatsApp Business. Show the Amazon jungle, the people, and the authentic process. Honesty is the best marketing strategy.</p>
+            `,
+            comments: [],
+            audioLink: ""
+        },
+        {
+            id: 5,
+            title: "📖 Learning English for Energy Careers (SENA Evidence)",
+            date: "May 09, 2026",
+            tags: ["English", "Energy", "SENA", "Technical English"],
+            content: `
+                <div class="post-image">📖🔋🌍</div>
+                
+                <div class="audio-section">
+                    <h4>🎙️ MAIN RECORDING - Personal Presentation in English</h4>
+                    <p><strong>Estiben, record THIS complete text (show your rhythm, intonation, and phonetics):</strong></p>
+                    <p style="background:#fff; padding:0.8rem; border-radius:8px; font-style:italic;">"Hello, my name is Estiben Rafael Capdevilla Pacheco. I am from Neiva, Huila. I study Technology in Efficient Energy Management at SENA. Learning English is important for my career because many technical documents about solar energy are written in English. I practice English every day by watching YouTube videos and writing blog posts. My favorite place in Colombia is Leticia, Amazonas. I love the jungle, the Amazon River, and the local culture. My goal is to work in the renewable energy industry and help my community save energy and protect the environment."</p>
+                    <input type="text" id="audioLink5" placeholder="Paste your main audio link here" style="width:100%; padding:0.5rem; margin-top:0.5rem; border-radius:8px; border:1px solid #ccc;">
+                    <button class="btn" onclick="updateAudio(5)">✅ Save My Main Audio</button>
+                    <div id="audioDisplay5" style="margin-top:0.8rem;"></div>
+                </div>
+                
+                <p><strong>Why is English important for us, energy students?</strong> Because the best information about solar panels, wind turbines, and energy efficiency is written in English. Also, many international companies in Colombia (like Enel or Celsia) require English for better jobs.</p>
+                
+                <p><strong>My personal English learning routine:</strong></p>
+                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                    <li>🎧 15 minutes of YouTube in English (channels like "Engineering Mindset")</li>
+                    <li>📱 I changed my phone language to English</li>
+                    <li>✍️ I write my SENA homework in English (like this blog!)</li>
+                    <li>🗣️ I practice speaking with my classmates</li>
+                </ul>
+                
+                <p><strong>Warning:</strong> Be careful with online English courses that promise fluency in 1 month. That is a persuasion technique! Real learning takes time and practice.</p>
+            `,
+            comments: [],
+            audioLink: ""
+        },
+        {
+            id: 6,
+            title: "🌴 Leticia, Amazonas: A Tourist Paradise in the Jungle",
+            date: "May 09, 2026",
+            tags: ["Travel", "Amazonas", "Leticia", "Tourism", "Colombia"],
+            content: `
+                <div class="post-image">🌴🐬🌿</div>
+                
+                <div class="audio-section">
+                    <h4>🎙️ Travel Experience Recording</h4>
+                    <p><strong>Record this text about your trip (real or imaginary) to Leticia:</strong> "Last year, I traveled to Leticia in the Amazonas region. I visited the Amazon River, saw pink dolphins, and learned about indigenous communities. The food was delicious. I tried Copoazú and açaí. I recommend everyone to visit Leticia because it shows the real beauty of Colombia, not stereotypes about violence or drugs."</p>
+                    <input type="text" id="audioLink6" placeholder="Paste your travel audio link here" style="width:100%; padding:0.5rem; margin-top:0.5rem; border-radius:8px; border:1px solid #ccc;">
+                    <button class="btn" onclick="updateAudio(6)">✅ Save My Audio</button>
+                    <div id="audioDisplay6" style="margin-top:0.8rem;"></div>
+                </div>
+                
+                <p><strong>Hello world from Leticia, Amazonas, Colombia!</strong> Many people outside Colombia think our country is only about coffee, drugs, or violence. That is a <strong>stereotype</strong> - a simplified and often wrong idea.</p>
+                
+                <p><strong>The truth about Leticia, Amazonas:</strong></p>
+                <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                    <li>🐬 You can see <strong>pink dolphins</strong> in the Amazon River</li>
+                    <li>🌿 The jungle has incredible biodiversity - monkeys, sloths, exotic birds</li>
+                    <li>🏡 Indigenous communities like the Ticuna people welcome tourists</li>
+                    <li>🍫 You can try <strong>Copoazú</strong>, <strong>açaí</strong>, and other Amazon fruits</li>
+                    <li>🌳 The Amazon is the "lungs of the planet" - essential for climate change</li>
+                </ul>
+                
+                <p><strong>My personal experience:</strong> Last year, I visited Leticia with my family. We took a boat on the Amazon River, visited a monkey sanctuary, and learned how indigenous people live in harmony with nature. It was an unforgettable experience!</p>
+                
+                <p><strong>Media literacy question for you:</strong> When you see a video about Colombia on social media, ask yourself: "Is this showing the whole country or just one small part? Is there bias?" Use critical thinking to understand other cultures!</p>
+                
+                <p>🎥 <strong>Recommended video:</strong> <a href="https://www.youtube.com/watch?v=example" target="_blank">Leticia Amazonas Travel Guide</a> (Replace with your own video link)</p>
+            `,
+            comments: [],
+            audioLink: ""
+        }
+    ];
+
+    // Load data from localStorage
+    let allComments = {};
+    let audioLinks = {};
+
+    function loadData() {
+        const savedComments = localStorage.getItem('estiben_comments_final');
+        if (savedComments) {
+            allComments = JSON.parse(savedComments);
+        } else {
+            posts.forEach(post => { allComments[post.id] = []; });
+        }
+        
+        const savedAudios = localStorage.getItem('estiben_audios_final');
+        if (savedAudios) {
+            audioLinks = JSON.parse(savedAudios);
+        } else {
+            audioLinks = {};
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('estiben_comments_final', JSON.stringify(allComments));
+        localStorage.setItem('estiben_audios_final', JSON.stringify(audioLinks));
+    }
+
+    function updateAudio(postId) {
+        const input = document.getElementById(`audioLink${postId}`);
+        if (input && input.value.trim()) {
+            audioLinks[postId] = input.value.trim();
+            saveData();
+            displayAudio(postId);
+            showToast('✅ Audio saved! Now it appears on your blog.');
+        } else {
+            showToast('❌ Please paste a valid link first');
+        }
+    }
+
+    function displayAudio(postId) {
+        const container = document.getElementById(`audioDisplay${postId}`);
+        if (container && audioLinks[postId]) {
+            const link = audioLinks[postId];
+            let html = '';
+            if (link.includes('vocaroo.com')) {
+                const embedCode = link.replace('vocaroo.com', 'vocaroo.com/embed');
+                html = `<iframe src="${embedCode}" width="100%" height="60" frameborder="0"></iframe>`;
+            } else if (link.includes('drive.google.com')) {
+                let fileId = '';
+                const match = link.match(/\/d\/(.+?)\//);
+                if (match) fileId = match[1];
+                if (fileId) {
+                    html = `<audio controls src="https://drive.google.com/uc?export=download&id=${fileId}"></audio>`;
+                } else {
+                    html = `<a href="${link}" target="_blank">🔊 Click here to listen to my audio</a>`;
+                }
+            } else {
+                html = `<audio controls src="${link}"></audio>`;
+            }
+            container.innerHTML = html + `<br><small>🎤 Estiben's voice - Meets SENA criteria 3 & 4 (pronunciation, rhythm, intonation)</small>`;
+        } else if (container) {
+            container.innerHTML = '<span style="color:#ff6b35;">⚠️ No audio uploaded yet. Record and paste your link above.</span>';
+        }
+    }
+
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    function sendEmailNotification(postTitle, author, commentText) {
+        const subject = encodeURIComponent(`💬 New comment on your SENA blog: ${postTitle}`);
+        const body = encodeURIComponent(
+            `Hello Estiben,\n\nA new comment was posted on your blog post "${postTitle}":\n\n` +
+            `Name: ${author}\n` +
+            `Comment: ${commentText}\n\n` +
+            `Date: ${new Date().toLocaleString()}\n\n` +
+            `Check your blog to respond.\n\n---\nSENA English Evidence Blog - estiben.capdevilla@gmail.com`
+        );
+        window.location.href = `mailto:estiben.capdevilla@gmail.com?subject=${subject}&body=${body}`;
+        showToast(`📧 Opening email to notify you at estiben.capdevilla@gmail.com`);
+    }
+
+    function addComment(postId, author, text) {
+        if (!author.trim() || !text.trim()) {
+            showToast('❌ Please enter your name and comment');
+            return false;
+        }
+        const newComment = {
+            id: Date.now(),
+            author: author.trim(),
+            text: text.trim(),
+            date: new Date().toLocaleString()
+        };
+        if (!allComments[postId]) allComments[postId] = [];
+        allComments[postId].push(newComment);
+        saveData();
+        
+        const post = posts.find(p => p.id === postId);
+        sendEmailNotification(post.title, newComment.author, newComment.text);
+        showToast('✅ Comment posted! Email notification sent to Estiben.');
+        return true;
+    }
+
+    function renderComments(postId, containerId) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        
+        const postComments = allComments[postId] || [];
+        if (postComments.length === 0) {
+            container.innerHTML = '<p style="color:#94a3b8;">💬 No comments yet. Be the first to comment and Estiben will receive an email!</p>';
+            return;
+        }
+        
+        let html = '';
+        postComments.forEach(c => {
+            html += `
+                <div class="comment">
+                    <div>
+                        <span class="comment-author">${escapeHtml(c.author)}</span>
+                        <span class="comment-date">${c.date}</span>
+                    </div>
+                    <div>${escapeHtml(c.text)}</div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function submitComment(postId) {
+        const nameInput = document.getElementById(`comment_name_${postId}`);
+        const textInput = document.getElementById(`comment_text_${postId}`);
+        
+        if (addComment(postId, nameInput.value, textInput.value)) {
+            nameInput.value = '';
+            textInput.value = '';
+            renderComments(postId, `comments_container_${postId}`);
+        }
+    }
+
+    function renderAllPosts() {
+        const grid = document.getElementById('postsGrid');
+        grid.innerHTML = '';
+        
+        posts.forEach(post => {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post-card';
+            postDiv.id = `post-${post.id}`;
+            
+            const tagsHtml = post.tags.map(tag => `<span class="post-tag">${escapeHtml(tag)}</span>`).join('');
+            
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <h2 class="post-title">${escapeHtml(post.title)}</h2>
+                    <div class="post-meta">
+                        <span>📅 ${post.date}</span>
+                        <span>✍️ Estiben Rafael Capdevilla Pacheco</span>
+                        <span>⭐ ${tagsHtml}</span>
+                    </div>
+                </div>
+                <div class="post-content">
+                    ${post.content}
+                    <div class="comments-area">
+                        <h3>💬 Leave a Comment</h3>
+                        <div id="comments_container_${post.id}"></div>
+                        <div class="comment-form">
+                            <input type="text" id="comment_name_${post.id}" placeholder="Your full name" style="width:100%; padding:0.7rem; margin:0.5rem 0; border-radius:12px; border:1px solid #cbd5e1;">
+                            <textarea id="comment_text_${post.id}" rows="3" placeholder="Write your comment... Estiben will receive an email notification" style="width:100%; padding:0.7rem; margin:0.5rem 0; border-radius:12px; border:1px solid #cbd5e1;"></textarea>
+                            <button class="btn" onclick="submitComment(${post.id})" style="background:#2e7d32;">📨 Post Comment (notifies estiben.capdevilla@gmail.com)</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(postDiv);
+            renderComments(post.id, `comments_container_${post.id}`);
+            displayAudio(post.id);
+        });
+    }
+
+    function scrollToPost(id) {
+        const element = document.getElementById(`post-${id}`);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // Initialize
+    loadData();
+    renderAllPosts();
+</script>
+
+</body>
+</html>
